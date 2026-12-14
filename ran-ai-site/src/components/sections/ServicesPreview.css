@@ -1,0 +1,77 @@
+.service {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 32px;
+}
+.service h3 {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+/* short coloured line under the title, e.g. "Transform vision into action" */
+.service-tagline {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.service-text {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.service-features {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 14.5px;
+  color: var(--text-soft);
+}
+.service-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.service-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: var(--accent-text);
+  background: rgba(34, 211, 238, 0.14);
+}
+
+/* the title link covers the whole card, so the card is clickable */
+.service-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.service-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: gap 0.25s;
+}
+.service:hover .service-more {
+  gap: 10px;
+}

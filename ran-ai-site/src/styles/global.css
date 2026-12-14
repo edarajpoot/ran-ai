@@ -1,0 +1,368 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design tokens — change these to restyle the whole site
+   ───────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* ---- dark theme (default) ---- */
+  --bg: #050816;
+  --bg-2: #070c1f;
+  --text: #e8eefc;
+  --text-soft: #cbd6f0; /* slightly softer than --text */
+  --muted: #a3b0cd; /* body copy: 8.9:1 contrast */
+  --dim: #8592b2; /* labels and captions: 5.9:1 contrast */
+  --accent-1: #22d3ee;
+  --accent-2: #6366f1;
+  --accent-3: #c084fc;
+  --accent-text: #67e8f9; /* cyan text and icons */
+  --success: #4ade80;
+  --danger-text: #fda4af;
+  --line: rgba(140, 170, 255, 0.16);
+  --card-from: rgba(30, 38, 72, 0.9);
+  --card-to: rgba(12, 16, 36, 0.92);
+  --card-from-solid: #161d3a;
+  --card-to-solid: #0b1024;
+  --card-border: rgba(160, 190, 255, 0.18);
+  --border-strong: rgba(160, 190, 255, 0.35);
+  --chip-bg: rgba(16, 22, 46, 0.6);
+  --hover-bg: rgba(30, 38, 72, 0.5);
+  --input-bg: rgba(5, 8, 22, 0.6);
+  --nav-bg: rgba(5, 8, 22, 0.55);
+  --nav-bg-solid: rgba(5, 8, 22, 0.97);
+  --shadow-rgb: 0, 0, 0;
+  --shadow-k: 1; /* shadow strength */
+  --grad-text: linear-gradient(90deg, #67e8f9, #818cf8 60%, var(--accent-3));
+
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --nav-h: 72px;
+  --max-w: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  color-scheme: dark;
+}
+
+/* ---- light theme: switched on by the sun/moon button (ThemeToggle.jsx) ---- */
+:root[data-theme='light'] {
+  /* soft grey-blue instead of pure white, easier on the eyes */
+  --bg: #dfe4ee;
+  --bg-2: #d7deea;
+  --text: #0b1430;
+  --text-soft: #24304f;
+  --muted: #45526e; /* 6.0:1 on --bg */
+  --dim: #535f79; /* 4.9:1 on --bg */
+  --accent-text: #0b6a84;
+  --success: #14703a;
+  --danger-text: #a61b1b;
+  --line: rgba(30, 50, 110, 0.14);
+  --card-from: #eceff5;
+  --card-to: #e5e9f1;
+  --card-from-solid: #eceff5;
+  --card-to-solid: #e3e8f0;
+  --card-border: rgba(30, 50, 110, 0.13);
+  --border-strong: rgba(30, 50, 110, 0.3);
+  --chip-bg: rgba(236, 239, 245, 0.9);
+  --hover-bg: rgba(11, 106, 132, 0.08);
+  --input-bg: #f1f3f8;
+  --nav-bg: rgba(223, 228, 238, 0.82);
+  --nav-bg-solid: rgba(223, 228, 238, 0.98);
+  --shadow-rgb: 25, 40, 90;
+  --shadow-k: 0.35;
+  --grad-text: linear-gradient(90deg, #0891b2, #4f46e5 60%, #9333ea);
+  color-scheme: light;
+}
+
+/* ---- reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  background: var(--bg);
+  scroll-padding-top: var(--nav-h);
+}
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul[role='list'],
+ol {
+  list-style: none;
+}
+img,
+svg {
+  display: block;
+}
+button {
+  font: inherit;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.page-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(99, 102, 241, 0.18), transparent 55%),
+    linear-gradient(180deg, var(--bg-2), var(--bg));
+}
+
+/* ---- accessibility helpers ---- */
+:focus-visible {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 12px;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- text ---- */
+.grad {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.07);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-1);
+  box-shadow: 0 0 10px var(--accent-1);
+}
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0784a8, #4f46e5); /* 4.5:1+ with white text */
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(56, 189, 248, 0.35);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 50px rgba(56, 189, 248, 0.6);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+  color: var(--text-soft);
+}
+.btn-ghost:hover {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.2);
+}
+.btn-sm {
+  min-height: 38px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+.btn-lg {
+  padding: 16px 32px;
+  font-size: 17px;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ---- cards ---- */
+.card {
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(160deg, var(--card-from), var(--card-to));
+  box-shadow:
+    0 30px 60px rgba(var(--shadow-rgb), calc(0.45 * var(--shadow-k))),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+/* cards that glow under the cursor (see ui/spotlight.js) */
+.spot {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s,
+    border-color 0.35s;
+}
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 40%);
+}
+.spot:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+/* ---- section layout ---- */
+.section {
+  position: relative;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(80px, 12vw, 150px) var(--gutter) 0;
+}
+.section-head {
+  max-width: 720px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+.section-head h2 {
+  margin-top: 18px;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.section-head p {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 1000px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Visitors who turn off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* small technology chips */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 8px 0;
+  list-style: none;
+}
+.tags li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* rounded icon tile used on service and value cards */
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  color: var(--accent-text);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(99, 102, 241, 0.18));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* a row of buttons */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+/* button centred under a section */
+.section-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+main:focus {
+  outline: none;
+}

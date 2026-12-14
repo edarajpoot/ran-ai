@@ -1,0 +1,203 @@
+/* Positioning and floating of the items that burst out of the logo */
+.burst {
+  /* the floating badges stay dark in both themes */
+  --card-from: rgba(30, 38, 72, 0.92);
+  --card-to: rgba(12, 16, 36, 0.95);
+  --card-border: rgba(160, 190, 255, 0.22);
+  --line: rgba(140, 170, 255, 0.16);
+  --shadow-rgb: 0, 0, 0;
+  --shadow-k: 0.8;
+  color: #e8eefc;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.burst-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: float 6s ease-in-out infinite;
+}
+.float-spin {
+  animation: float-spin 9s ease-in-out infinite;
+}
+.particles {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.particles span {
+  position: absolute;
+  border-radius: 50%;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* ---- item visuals ---- */
+/* industry photo cards: glass frame, brand tint, caption at the bottom */
+.photo-card {
+  perspective: 900px;
+}
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 6px;
+  border-radius: 24px;
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  box-shadow:
+    0 30px 60px -18px rgba(0, 0, 0, 0.65),
+    0 0 46px -6px rgba(56, 189, 248, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+}
+/* lean slightly towards the logo */
+.photo-card-left .photo-frame {
+  transform: rotateY(12deg);
+}
+.photo-card-right .photo-frame {
+  transform: rotateY(-12deg);
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+  filter: saturate(1.1) contrast(1.05);
+}
+/* brand tint over the photo + dark fade behind the caption */
+.photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 18px;
+  background:
+    linear-gradient(to top, rgba(5, 8, 22, 0.88) 0%, rgba(5, 8, 22, 0.25) 45%, transparent 70%),
+    linear-gradient(135deg, rgba(34, 211, 238, 0.28), rgba(124, 92, 255, 0.3));
+  pointer-events: none;
+}
+.photo-caption {
+  position: absolute;
+  left: 16px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-align: left;
+}
+.photo-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #22d3ee, #7c5cff);
+  box-shadow: 0 6px 16px rgba(34, 211, 238, 0.4);
+}
+.photo-caption strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.photo-caption small {
+  display: block;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  line-height: 1.3;
+}
+:root[data-theme='light'] .photo-frame {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.35));
+  box-shadow:
+    0 26px 50px -16px rgba(25, 40, 90, 0.4),
+    0 0 40px -8px rgba(56, 189, 248, 0.3);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  background: rgba(16, 22, 46, 0.9);
+  border: 1px solid rgba(160, 190, 255, 0.28);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(56, 189, 248, 0.15);
+}
+.badge i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.cube {
+  border-radius: 14px;
+  border: 1.5px solid rgba(200, 240, 255, 0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(150, 220, 255, 0.08) 45%,
+    rgba(120, 140, 255, 0.18)
+  );
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    0 0 24px rgba(103, 232, 249, 0.25);
+  backdrop-filter: blur(3px);
+}
+
+.glyph {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 64px;
+  white-space: nowrap;
+  color: #a5f3fc;
+  text-shadow:
+    0 0 20px #22d3ee,
+    0 0 50px #6366f1;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -14px;
+  }
+}
+@keyframes float-spin {
+  50% {
+    translate: 0 -18px;
+    rotate: 25deg;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* light theme: deeper cyan for the </> and { } symbols */
+:root[data-theme='light'] .glyph {
+  color: #0891b2;
+  text-shadow: 0 0 18px rgba(8, 145, 178, 0.35);
+}

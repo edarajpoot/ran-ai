@@ -1,0 +1,220 @@
+.logo-svg {
+  display: block;
+  overflow: visible;
+}
+
+/* ---- shared shapes ---- */
+.lg-orbit {
+  transform-origin: 200px 205px;
+}
+.lg-orbit-path {
+  stroke-width: 2.2;
+  opacity: 0.85;
+}
+.lg-rail {
+  stroke: #6c98ff;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lg-brace {
+  stroke: #4f7dff;
+  stroke-width: 1.3;
+  opacity: 0.55;
+}
+.lg-node {
+  fill: #bfe9ff;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.lg-electron {
+  fill: var(--bg);
+  stroke: #a5f3fc;
+  stroke-width: 2.6;
+}
+.lg-spark {
+  fill: #fff;
+}
+.lg-text {
+  fill: #6aa6ff;
+  font-family: var(--font);
+  font-weight: 700;
+}
+.lg-an {
+  font-size: 25px;
+  letter-spacing: -0.02em;
+}
+.lg-ai {
+  font-size: 32px;
+}
+
+/* ---- hero: animated ---- */
+.logo-hero .lg-rail,
+.logo-hero .lg-brace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lg-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.logo-hero .lg-orbit-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lg-draw 1.8s 0.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.logo-hero .lg-node {
+  opacity: 0;
+  animation:
+    lg-fade 0.4s forwards,
+    lg-pulse 3s ease-in-out infinite;
+}
+.logo-hero .lg-text,
+.logo-hero .lg-electron,
+.logo-hero .lg-spark {
+  opacity: 0;
+  animation: lg-fade 0.8s 1.6s forwards;
+}
+.logo-hero .lg-orbit-0 {
+  animation: lg-sway 9s ease-in-out infinite alternate;
+}
+.logo-hero .lg-orbit-1 {
+  animation: lg-sway 12s ease-in-out -4s infinite alternate-reverse;
+}
+.logo-hero .lg-orbit-2 {
+  animation: lg-sway 10s ease-in-out -2s infinite alternate;
+}
+.lg-signal {
+  stroke: #e6fbff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.12 1.2;
+  stroke-dashoffset: 0.12;
+  animation: lg-signal 3s linear infinite backwards;
+}
+
+/* ---- small: static, readable at icon size ---- */
+.logo-small .lg-rail {
+  stroke: #7aa7ff;
+  stroke-width: 9;
+}
+.logo-small .lg-orbit-path {
+  stroke-width: 8;
+  opacity: 1;
+}
+.logo-small .lg-brace,
+.logo-small .lg-node,
+.logo-small .lg-an {
+  display: none;
+}
+.logo-small .lg-ai {
+  font-size: 64px;
+  font-weight: 800;
+}
+
+/* ---- reduced motion: show the finished logo, no movement ---- */
+@media (prefers-reduced-motion: reduce) {
+  .logo-hero .lg-rail,
+  .logo-hero .lg-brace,
+  .logo-hero .lg-orbit-path {
+    stroke-dashoffset: 0;
+  }
+  .logo-hero .lg-node,
+  .logo-hero .lg-text {
+    opacity: 1;
+  }
+  .lg-signal,
+  .logo-hero .lg-electron,
+  .logo-hero .lg-spark {
+    display: none;
+  }
+}
+
+@keyframes lg-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lg-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lg-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    fill: #bfe9ff;
+  }
+  50% {
+    transform: scale(1.35);
+    fill: #fff;
+  }
+}
+@keyframes lg-sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes lg-signal {
+  from {
+    stroke-dashoffset: 0.12;
+  }
+  to {
+    stroke-dashoffset: -1.2;
+  }
+}
+
+/* ---- light theme: deeper blues so the logo stands out on the light background ---- */
+:root[data-theme='light'] .lg-orbit-path {
+  opacity: 1;
+  stroke-width: 2.4;
+}
+/* orbit gradient colours (the <stop>s in Logo.jsx) */
+:root[data-theme='light'] .logo-svg stop:first-child {
+  stop-color: #2563eb;
+}
+:root[data-theme='light'] .logo-svg stop:last-child {
+  stop-color: #3730a3;
+}
+:root[data-theme='light'] .lg-rail {
+  stroke: #1d4ed8;
+}
+:root[data-theme='light'] .lg-brace {
+  stroke: #1d4ed8;
+  opacity: 0.45;
+}
+:root[data-theme='light'] .lg-node {
+  fill: #1e40af;
+}
+:root[data-theme='light'] .logo-hero .lg-node {
+  animation:
+    lg-fade 0.4s forwards,
+    lg-pulse-light 3s ease-in-out infinite;
+}
+:root[data-theme='light'] .lg-text {
+  fill: #1e40af;
+}
+:root[data-theme='light'] .lg-signal {
+  stroke: #0891b2;
+}
+:root[data-theme='light'] .lg-spark {
+  fill: #0e7490;
+}
+:root[data-theme='light'] .lg-electron {
+  stroke: #1d4ed8;
+}
+:root[data-theme='light'] .logo-small .lg-rail {
+  stroke: #1d4ed8;
+}
+@keyframes lg-pulse-light {
+  0%,
+  100% {
+    transform: scale(1);
+    fill: #1e40af;
+  }
+  50% {
+    transform: scale(1.35);
+    fill: #0891b2;
+  }
+}

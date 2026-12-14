@@ -1,0 +1,40 @@
+.quote {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 30px;
+}
+.stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 18px;
+}
+.quote blockquote {
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+.quote-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.quote-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+}
+.quote-author strong {
+  display: block;
+  font-size: 15px;
+}
+.quote-author small {
+  color: var(--dim);
+  font-size: 13px;
+}

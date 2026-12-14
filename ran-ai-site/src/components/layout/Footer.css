@@ -1,0 +1,32 @@
+.footer {
+  max-width: var(--max-w);
+  margin: 120px auto 0;
+  padding: 36px var(--gutter) 44px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  color: var(--dim);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 15px;
+}
+.footer-links a:hover {
+  color: var(--text);
+}
+
+.footer small {
+  margin-left: auto;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .footer small {
+    margin-left: 0;
+  }
+}

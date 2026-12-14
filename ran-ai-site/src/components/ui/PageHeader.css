@@ -1,0 +1,82 @@
+/*
+  Page header layout (desktop):
+  [ text column, max 620px ]  ← gap →  [ logo ]
+  The logo is centred 310px right of the page centre, which keeps it beside
+  the 620px text column at any width, with a clear gap between them.
+*/
+.page-header {
+  --logo-size: clamp(300px, 27vw, 400px);
+  position: relative;
+  overflow: hidden;
+  /* top spacing follows the screen height, so titles start where the home heading does */
+  padding: calc(var(--nav-h) + clamp(40px, 50vh - 300px, 150px)) 0 clamp(40px, 6vw, 70px);
+  /* always tall enough for the whole logo */
+  min-height: calc(var(--nav-h) + var(--logo-size) + 70px);
+  background: radial-gradient(ellipse at 75% 45%, rgba(56, 189, 248, 0.12), transparent 55%);
+}
+.page-header-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(120, 160, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 160, 255, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 70% 45%, #000 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 45%, #000 20%, transparent 70%);
+}
+.page-header-logo {
+  position: absolute;
+  z-index: 0;
+  left: calc(50% + 310px);
+  top: calc(50% + var(--nav-h) / 2); /* middle of the space below the navbar */
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.page-header-logo .logo-svg {
+  position: relative;
+  width: var(--logo-size);
+  height: auto;
+}
+.page-header-inner {
+  position: relative;
+  z-index: 1;
+  /* same width and side padding as .section, so the title lines up with the content below */
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.page-header h1 {
+  max-width: 620px;
+  margin: 22px 0 18px;
+  font-size: clamp(36px, 4.2vw, 66px); /* same size as the home heading */
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.page-header-text {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.6;
+}
+
+/* narrower laptops: not enough room beside the text, so the logo fades behind it */
+@media (max-width: 1080px) {
+  .page-header-logo {
+    opacity: 0.3;
+  }
+}
+@media (max-width: 900px) {
+  .page-header {
+    min-height: 0;
+    padding-top: calc(var(--nav-h) + 32px); /* same as the home heading on phones */
+  }
+  .page-header-logo {
+    left: auto;
+    right: -160px;
+    translate: 0 -50%;
+    opacity: 0.14;
+  }
+}

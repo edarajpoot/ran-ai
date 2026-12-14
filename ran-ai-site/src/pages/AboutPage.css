@@ -1,0 +1,538 @@
+/* ---- numbers ---- */
+.about-stats-wrap {
+  padding-top: clamp(40px, 6vw, 70px);
+}
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: clamp(24px, 4vw, 40px);
+  text-align: center;
+}
+.about-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding: 0 12px;
+}
+.about-stats > div + div {
+  border-left: 1px solid var(--line);
+}
+.about-stats dd {
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.about-stats dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---- story ---- */
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 80px);
+}
+.about-story h2 {
+  margin-bottom: 20px;
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.about-story-text p {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.75;
+}
+.about-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.about-logo .logo-svg {
+  position: relative;
+  max-width: 100%;
+  height: auto;
+}
+/* dashed ring slowly turning behind the logo */
+.about-orbit {
+  position: absolute;
+  width: 112%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(125, 211, 252, 0.28);
+  animation: about-spin 40s linear infinite;
+}
+
+/* ---- scrolling ribbon ---- */
+.marquee {
+  margin-top: clamp(70px, 10vw, 120px);
+  padding: 22px 0;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--chip-bg);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee span {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--text-soft);
+}
+.marquee span i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  box-shadow: 0 0 12px var(--accent-1);
+}
+
+/* ---- mission and vision: text beside a three-photo collage ---- */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+}
+.feature-reverse .feature-text {
+  order: 2;
+}
+.feature-text h2 {
+  margin: 20px 0 22px;
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.feature-text p {
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.75;
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  align-items: center;
+  gap: 18px;
+}
+.collage-col {
+  display: grid;
+  gap: 18px;
+}
+.collage-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 24px 50px -20px rgba(var(--shadow-rgb), calc(0.7 * var(--shadow-k)));
+}
+.collage-tall {
+  aspect-ratio: 2 / 3;
+}
+.collage-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* soft cyan sheen that sweeps across on hover */
+.collage-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(103, 232, 249, 0.22) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+.collage-photo:hover img {
+  transform: scale(1.08);
+}
+.collage-photo:hover::after {
+  transform: translateX(100%);
+}
+
+/* ---- how AI transforms businesses: photo cards ---- */
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.explore-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+  outline: none;
+}
+.explore-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.explore-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(5, 8, 22, 0.92) 0%, rgba(5, 8, 22, 0.45) 45%, transparent 75%);
+  transition: background 0.4s;
+}
+.explore-info {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: 24px;
+  color: #fff;
+}
+.explore-info h3 {
+  font-size: clamp(20px, 1.8vw, 25px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+/* the description slides open on hover / keyboard focus */
+.explore-info p {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.55;
+  transition:
+    grid-template-rows 0.45s ease,
+    opacity 0.45s ease,
+    margin 0.45s ease;
+}
+.explore-card:hover .explore-info p,
+.explore-card:focus-visible .explore-info p {
+  grid-template-rows: 1fr;
+  margin-top: 10px;
+  opacity: 1;
+}
+.explore-card:hover img,
+.explore-card:focus-visible img {
+  transform: scale(1.08);
+}
+.explore-card:hover::before,
+.explore-card:focus-visible::before {
+  background: linear-gradient(to top, rgba(5, 8, 22, 0.95) 0%, rgba(5, 8, 22, 0.6) 60%, rgba(5, 8, 22, 0.15) 100%);
+}
+.explore-card:focus-visible {
+  border-color: var(--accent-1);
+}
+
+/* ---- values: 3D tilt towards the cursor ---- */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.values-grid > li {
+  height: 100%;
+}
+.tilt {
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.35s;
+}
+.tilt:hover {
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+}
+.value {
+  height: 100%;
+  padding: 28px;
+}
+.value-icon {
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s;
+}
+.value:hover .value-icon {
+  transform: scale(1.15) rotate(-8deg);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+}
+.value h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+.value p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---- why us ---- */
+.why-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  list-style: none;
+}
+.why-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+}
+.why-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--success);
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+/* ---- team: full photo cards, name and role slide up on hover ---- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  list-style: none;
+}
+.member {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--card-border);
+  background: linear-gradient(160deg, var(--card-from), var(--card-to));
+  box-shadow: 0 24px 50px rgba(var(--shadow-rgb), calc(0.4 * var(--shadow-k)));
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.member-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%; /* keeps faces in frame */
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s;
+}
+/* placeholder when there is no photo yet */
+.member-initials {
+  display: grid;
+  place-items: center;
+  font-size: 56px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+}
+
+/* dark gradient with the name and role, hidden below the card */
+.member-info {
+  /* stays dark over the photo in both themes */
+  --accent-text: #67e8f9;
+  color: #fff;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 70px 20px 22px;
+  background: linear-gradient(180deg, transparent, rgba(5, 8, 22, 0.75) 40%, rgba(5, 8, 22, 0.96));
+  transform: translateY(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.member-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s 0.1s,
+    transform 0.4s 0.1s;
+}
+.member-info p {
+  margin-top: 4px;
+  color: var(--accent-text);
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s 0.18s,
+    transform 0.4s 0.18s;
+}
+
+/* hover (or keyboard focus): lift, zoom the photo, reveal the name */
+.member:hover,
+.member:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow:
+    0 34px 70px rgba(var(--shadow-rgb), calc(0.5 * var(--shadow-k))),
+    0 0 30px rgba(56, 189, 248, 0.18);
+}
+.member:hover .member-photo,
+.member:focus-visible .member-photo {
+  transform: scale(1.07);
+}
+.member:hover .member-info,
+.member:focus-visible .member-info,
+.member:hover .member-info h3,
+.member:focus-visible .member-info h3,
+.member:hover .member-info p,
+.member:focus-visible .member-info p {
+  opacity: 1;
+  transform: none;
+}
+
+/* phones and tablets have no hover: always show the name */
+@media (hover: none) {
+  .explore-info p {
+    grid-template-rows: 1fr;
+    margin-top: 10px;
+    opacity: 1;
+  }
+  .member-info,
+  .member-info h3,
+  .member-info p {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes about-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1000px) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feature-reverse .feature-text {
+    order: 0;
+  }
+  .collage {
+    max-width: 560px;
+  }
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .values-grid,
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .about-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+  .about-stats > div:nth-child(3) {
+    border-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .about-story,
+  .why-list,
+  .explore-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-logo .logo-svg {
+    width: 280px;
+  }
+}
+@media (max-width: 480px) {
+  .values-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .team-grid {
+    gap: 12px;
+  }
+  .member-info {
+    padding: 50px 12px 14px;
+  }
+  .member-info h3 {
+    font-size: 16px;
+  }
+  .member-info p {
+    font-size: 13px;
+  }
+}
+
+
+/* ---- stats intro and hover interaction ---- */
+.about-stats-intro {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  text-align: center;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.about-stat-item {
+  position: relative;
+  padding: 16px;
+  border-radius: 16px;
+  cursor: default;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-stat-item:hover {
+  background: rgba(56, 189, 248, 0.06);
+  box-shadow: 0 12px 35px rgba(56, 189, 248, 0.1);
+}
+
+.about-stat-item dd {
+  transition: filter 0.3s ease;
+}
+
+.about-stat-item:hover dd {
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.4));
+}
+
+@media (max-width: 600px) {
+  .about-stats-intro {
+    margin-bottom: 28px;
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-stat-item,
+  .about-stat-item dd {
+    transition: none;
+  }
+}

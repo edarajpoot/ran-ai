@@ -1,0 +1,33 @@
+.portfolio {
+  padding-top: clamp(40px, 6vw, 70px);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+.filter {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--chip-bg);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.filter:hover {
+  color: var(--text);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+.filter.is-active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(90deg, #0784a8, #4f46e5);
+}
