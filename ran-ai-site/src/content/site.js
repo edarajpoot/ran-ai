@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const company = {
-  name: 'Ran-AI',
+  name: 'Ran AI',
   tagline: 'Enterprise AI solutions that deliver real results.',
   email: 'hello@ran-ai.com', // TODO
   phone: '+92 300 0000000', // TODO

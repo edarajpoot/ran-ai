@@ -1,5 +1,3 @@
-// Vercel: this file becomes https://your-site.com/api/chat
-// Add GEMINI_API_KEY in Vercel → Project → Settings → Environment Variables.
 import { handleChat } from '../server/chat.js'
 
 export default async function handler(req, res) {
