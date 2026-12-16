@@ -1,6 +1,8 @@
 // Everything that bursts out of the logo in the hero.
 // x / y: final offset from the centre in px (at a 1440px-wide screen)
 // r:     resting rotation in degrees
+// On phones (see mobilePlace in Hero.jsx) the photo cards go above and below
+// the logo, the `near` badges sit beside it, and everything else is hidden.
 
 import { Cloud, HeartPulse, Landmark, Truck } from 'lucide-react'
 import { Badge, PhotoCard } from './BurstVisuals'
@@ -42,10 +44,10 @@ export const BURST_ITEMS = [
     Icon: Landmark,
     image: '/hero/finance.jpg',
   }),
-  { x: -250, y: -150, r: -6, node: <Badge color="#61dafb">React</Badge> },
-  { x: 255, y: -150, r: 5, node: <Badge color="#54c5f8">Flutter</Badge> },
-  { x: -250, y: 250, r: 4, node: <Badge color="#8cc84b">Node.js</Badge> },
-  { x: 250, y: 255, r: -5, node: <Badge color="#ff9900">AWS</Badge> },
+  { x: -250, y: -150, r: -6, near: true, node: <Badge color="#61dafb">React</Badge> },
+  { x: 255, y: -150, r: 5, near: true, node: <Badge color="#54c5f8">Flutter</Badge> },
+  { x: -250, y: 250, r: 4, near: true, node: <Badge color="#8cc84b">Node.js</Badge> },
+  { x: 250, y: 255, r: -5, near: true, node: <Badge color="#ff9900">AWS</Badge> },
   { x: -720, y: -260, r: -10, node: <Badge color="#ffd43b">Python</Badge> },
   { x: 730, y: -300, r: 9, node: <Badge color="#a259ff">Figma</Badge> },
   { x: -770, y: 120, r: 8, node: <Badge color="#3178c6">TypeScript</Badge> },

@@ -61,7 +61,21 @@ function ScrollHero() {
   const ctaTop = height * 0.91 - (mobile ? 90 : 100)
   const stageSpace = Math.max(160, ctaTop - titleBottom)
   const stageCenter = (titleBottom + ctaTop) / 2
-  const showcaseScale = Math.min(1.12, (stageSpace * 0.92) / logoSize)
+  // Phones: two photo cards in a row above the logo and two below it,
+  // so the logo shrinks to fit the space between the rows.
+  const rowGap = 14 // between a card row and the logo
+  const edgeGap = 14 // between a card row and the heading / button text
+  const minLogo = 150 // on short phones the cards shrink so the logo keeps at least this size
+  const cardScale = Math.min(
+    Math.min(200, (width - 44) / 2) / 260, // photo cards are 260 × 160
+    (stageSpace - minLogo - 2 * (rowGap + edgeGap)) / 2 / 160,
+  )
+  const cardW = 260 * cardScale
+  const cardH = 160 * cardScale
+  const showcaseScale = mobile
+    ? Math.max(0.4, Math.min(1.05, (stageSpace - 2 * (cardH + rowGap + edgeGap)) / logoSize))
+    : Math.min(1.12, (stageSpace * 0.92) / logoSize)
+  const shownLogo = logoSize * showcaseScale
   const heightFit = Math.min(1, stageSpace / 520)
 
   // How far items spread: sideways on desktop, more vertically on phones
@@ -71,6 +85,15 @@ function ScrollHero() {
   // Photo cards are stacked two per side (265px apart, 160px tall), so on short
   // screens they shrink further to keep a gap between the top and bottom card.
   const photoScale = Math.min(itemScale, (265 * spreadY - 26) / 160)
+
+  // where each item ends up on phones; null = not shown on phones
+  const mobilePlace = (item) => {
+    const sx = Math.sign(item.x)
+    const sy = Math.sign(item.y)
+    if (item.photo) return { x: sx * (cardW / 2 + 6), y: sy * (stageSpace / 2 - cardH / 2 - edgeGap), scale: cardScale }
+    if (item.near) return { x: sx * Math.min(width / 2 - 46, shownLogo / 2 + 24), y: sy * shownLogo * 0.3, scale: 0.6 }
+    return null
+  }
 
   // hero text
   const copyOpacity = useTransform(progress, [0, 0.1], [1, 0])
@@ -155,19 +178,12 @@ function ScrollHero() {
               />
             ))}
           </m.div>
-          {BURST_ITEMS.map((item, i) =>
-            mobile && item.cube && i % 2 ? null : (
-              <BurstItem
-                key={i}
-                index={i}
-                item={item}
-                progress={progress}
-                spreadX={spreadX}
-                spreadY={spreadY}
-                itemScale={item.photo ? photoScale : itemScale}
-              />
-            ),
-          )}
+          {BURST_ITEMS.map((item, i) => {
+            const place = mobile
+              ? mobilePlace(item)
+              : { x: item.x * spreadX, y: item.y * spreadY, scale: item.photo ? photoScale : itemScale }
+            return place && <BurstItem key={i} index={i} item={item} place={place} progress={progress} />
+          })}
         </div>
 
         <m.div className="showcase-title" style={{ opacity: titleOpacity, y: titleY }}>
@@ -195,15 +211,16 @@ function ScrollHero() {
   )
 }
 
-function BurstItem({ progress, item, index, spreadX, spreadY, itemScale }) {
+/** One flying item. `place`: where it settles ({ x, y } from the centre, and its scale). */
+function BurstItem({ progress, item, index, place }) {
   const start = 0.12 + index * 0.008
   const out = useTransform(progress, [start, start + 0.12], [0, 1], { ease: backOut })
   const back = useTransform(progress, [0.78, 0.88], [0, 1], { ease: easeIn })
   const spin = ((index * 37) % 60) - 30
 
-  const x = useTransform([out, back], ([o, b]) => item.x * spreadX * o * (1 - b))
-  const y = useTransform([out, back], ([o, b]) => item.y * spreadY * o * (1 - b))
-  const scale = useTransform([out, back], ([o, b]) => (0.15 + 0.85 * o) * itemScale * (1 - 0.85 * b))
+  const x = useTransform([out, back], ([o, b]) => place.x * o * (1 - b))
+  const y = useTransform([out, back], ([o, b]) => place.y * o * (1 - b))
+  const scale = useTransform([out, back], ([o, b]) => (0.15 + 0.85 * o) * place.scale * (1 - 0.85 * b))
   const rotate = useTransform([out, back], ([o, b]) => item.r + (1 - o) * spin * 3 + b * 140)
   const opacity = useTransform([out, back], ([o, b]) => Math.min(1, o * 3) * Math.max(0, 1 - b * 1.7))
 
