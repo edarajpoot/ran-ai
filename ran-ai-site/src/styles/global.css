@@ -80,6 +80,7 @@
 html {
   background: var(--bg);
   scroll-padding-top: var(--nav-h);
+  overflow-x: clip;
 }
 body {
   font-family: var(--font);
